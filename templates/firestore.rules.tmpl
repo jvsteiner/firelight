@@ -1,0 +1,23 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isAdmin() {
+      return request.auth != null && request.auth.token.admin == true;
+    }
+
+    // Content collections — public read, admin write.
+    // Collections beyond the defaults below can be added in your project.
+    match /pages/{doc=**}    { allow read: if true; allow write: if isAdmin(); }
+    match /globals/{doc=**}  { allow read: if true; allow write: if isAdmin(); }
+
+    // Add a rule per editable collection your schema defines. Example:
+    // match /services/{doc=**} { allow read: if true; allow write: if isAdmin(); }
+
+    // Publish state — admin only.
+    match /publish/{doc=**}  { allow read, write: if isAdmin(); }
+
+    // Deny everything else by default.
+    match /{document=**}     { allow read, write: if false; }
+  }
+}

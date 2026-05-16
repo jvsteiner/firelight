@@ -1,0 +1,42 @@
+import {
+  defineSchemas,
+  group,
+  text,
+  textarea,
+  richtext,
+  list,
+  cta,
+  stringList,
+} from 'firelight/schema';
+
+/**
+ * Edit this file to describe your editable content. The admin form at
+ * /admin will reflect any change automatically.
+ *
+ * Singletons:    'pages/home' — one fixed doc id "home" in collection "pages".
+ * Collections:   'services'   — many docs in the "services" collection.
+ */
+export default defineSchemas({
+  'pages/home': {
+    label: 'Home page',
+    fields: {
+      hero: group('Hero', {
+        tagline: text('Tagline'),
+        headline: richtext('Headline'),
+        sub: textarea('Sub-paragraph'),
+        primaryCta: cta('Primary button'),
+      }),
+    },
+  },
+
+  services: {
+    label: 'Services',
+    listField: 'title',
+    fields: {
+      order: text('Display order (number)'),
+      title: text('Title'),
+      body: textarea('Body'),
+      chips: stringList('Chips', 'Chip'),
+    },
+  },
+});

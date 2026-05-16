@@ -1,0 +1,500 @@
+/* ─────────── Firelight admin styles ─────────── */
+/* All selectors scoped under .firelight-admin so they never bleed into the host site. */
+/* Theme via CSS variables — override on .firelight-admin in your host CSS. */
+
+.firelight-admin {
+  --fl-bg:           #faf7f1;
+  --fl-bg-warm:      #f3eee5;
+  --fl-bg-elev:      #f1ece2;
+  --fl-bg-card:      #fbf8f2;
+
+  --fl-line:         rgba(28, 22, 18, 0.08);
+  --fl-line-strong:  rgba(28, 22, 18, 0.18);
+
+  --fl-ink:          #1c1612;
+  --fl-text:         #1c1612;
+  --fl-text-dim:     #5a5247;
+  --fl-text-mute:    #8a8175;
+
+  --fl-accent:       #b45a18;
+  --fl-accent-deep:  #7e3e0e;
+
+  --fl-danger:       #a02020;
+  --fl-success:      #4f8c4a;
+
+  --fl-font-sans:    "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --fl-font-serif:   "Newsreader", "Iowan Old Style", Georgia, serif;
+  --fl-font-mono:    "JetBrains Mono", ui-monospace, monospace;
+
+  font-family: var(--fl-font-sans);
+  color: var(--fl-text);
+  background: #f5f3ef;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  box-sizing: border-box;
+}
+
+.firelight-admin *,
+.firelight-admin *::before,
+.firelight-admin *::after {
+  box-sizing: border-box;
+}
+
+.firelight-admin .fl-loading {
+  padding: 80px;
+  color: var(--fl-text-mute);
+  font-family: var(--fl-font-mono);
+  font-size: 13px;
+}
+
+/* ── Sign-in ── */
+.firelight-admin .fl-signin-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 40px;
+}
+.firelight-admin .fl-signin {
+  max-width: 400px;
+  width: 100%;
+  background: var(--fl-bg-card);
+  border: 1px solid var(--fl-line);
+  border-radius: 12px;
+  padding: 40px 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.firelight-admin .fl-signin h1 {
+  font-family: var(--fl-font-serif);
+  font-size: 26px;
+  font-weight: 400;
+  margin: 0 0 8px;
+}
+.firelight-admin .fl-signin label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.firelight-admin .fl-signin label > span {
+  font-family: var(--fl-font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--fl-text-mute);
+}
+.firelight-admin .fl-signin input {
+  font-family: inherit;
+  font-size: 15px;
+  padding: 11px 14px;
+  border: 1px solid var(--fl-line-strong);
+  border-radius: 6px;
+  background: var(--fl-bg);
+  color: var(--fl-text);
+}
+.firelight-admin .fl-signin input:focus {
+  outline: none;
+  border-color: var(--fl-accent);
+}
+.firelight-admin .fl-signin button {
+  margin-top: 8px;
+  background: var(--fl-ink);
+  color: var(--fl-bg);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 12px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.firelight-admin .fl-signin button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.firelight-admin .fl-signin-error {
+  color: var(--fl-danger);
+  font-size: 13px;
+  margin: 0;
+}
+
+/* ── Shell ── */
+.firelight-admin.fl-shell {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+}
+.firelight-admin .fl-nav {
+  background: var(--fl-bg-elev);
+  border-right: 1px solid var(--fl-line);
+  padding: 24px 0;
+  display: flex;
+  flex-direction: column;
+}
+.firelight-admin .fl-brand {
+  padding: 0 24px 18px;
+  font-family: var(--fl-font-serif);
+  font-weight: 400;
+  font-size: 17px;
+  color: var(--fl-ink);
+  border-bottom: 1px solid var(--fl-line);
+}
+.firelight-admin .fl-user {
+  padding: 14px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--fl-text-mute);
+  border-bottom: 1px solid var(--fl-line);
+}
+.firelight-admin .fl-user button {
+  align-self: flex-start;
+  background: none;
+  border: none;
+  color: var(--fl-accent);
+  font-size: 12px;
+  cursor: pointer;
+  padding: 0;
+}
+.firelight-admin .fl-nav nav {
+  padding: 14px 0;
+  flex: 1;
+}
+.firelight-admin .fl-nav-section {
+  padding: 14px 24px 6px;
+  font-family: var(--fl-font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--fl-text-mute);
+}
+.firelight-admin .fl-nav nav button {
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: none;
+  padding: 9px 24px;
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--fl-text);
+  cursor: pointer;
+}
+.firelight-admin .fl-nav nav button:hover {
+  background: rgba(28, 22, 18, 0.04);
+}
+.firelight-admin .fl-nav nav button.fl-active {
+  background: var(--fl-bg-card);
+  color: var(--fl-accent);
+  border-right: 2px solid var(--fl-accent);
+}
+
+/* ── Publish panel ── */
+.firelight-admin .fl-publish {
+  padding: 18px 24px;
+  border-top: 1px solid var(--fl-line);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.firelight-admin .fl-publish-state {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  color: var(--fl-text-dim);
+}
+.firelight-admin .fl-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+.firelight-admin .fl-dot-clean { background: var(--fl-success); }
+.firelight-admin .fl-dot-dirty {
+  background: var(--fl-accent);
+  box-shadow: 0 0 6px rgba(180, 90, 24, 0.4);
+}
+.firelight-admin .fl-btn-publish {
+  background: var(--fl-ink);
+  color: var(--fl-bg);
+  border: none;
+  border-radius: 6px;
+  padding: 10px 14px;
+  font-size: 13px;
+  font-weight: 500;
+  font-family: inherit;
+  cursor: pointer;
+}
+.firelight-admin .fl-btn-publish:hover { background: var(--fl-accent-deep); }
+.firelight-admin .fl-btn-publish:disabled { opacity: 0.5; cursor: default; }
+.firelight-admin .fl-publish-status {
+  font-size: 11.5px;
+  color: var(--fl-text-mute);
+  line-height: 1.5;
+  margin: 0;
+}
+.firelight-admin .fl-publish-link {
+  font-size: 11.5px;
+  color: var(--fl-accent);
+  text-decoration: none;
+}
+.firelight-admin .fl-publish-link:hover { text-decoration: underline; }
+
+/* ── Main ── */
+.firelight-admin .fl-main {
+  padding: 36px 48px 80px;
+  max-width: 920px;
+}
+
+.firelight-admin .fl-collection header { margin-bottom: 24px; }
+.firelight-admin .fl-collection h1 {
+  font-family: var(--fl-font-serif);
+  font-size: 28px;
+  font-weight: 400;
+  margin: 0 0 6px;
+}
+.firelight-admin .fl-collection header p {
+  color: var(--fl-text-dim);
+  font-size: 14px;
+  margin: 0;
+}
+.firelight-admin .fl-collection ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.firelight-admin .fl-collection li button {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 90px 1fr 30px;
+  gap: 16px;
+  align-items: center;
+  padding: 14px 18px;
+  background: var(--fl-bg-card);
+  border: 1px solid var(--fl-line);
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: inherit;
+  text-align: left;
+}
+.firelight-admin .fl-collection li button:hover { border-color: var(--fl-line-strong); }
+.firelight-admin .fl-item-id {
+  font-family: var(--fl-font-mono);
+  font-size: 11.5px;
+  color: var(--fl-text-mute);
+  letter-spacing: 0.08em;
+}
+.firelight-admin .fl-item-title { font-size: 15px; color: var(--fl-text); }
+.firelight-admin .fl-item-arrow {
+  color: var(--fl-text-mute);
+  text-align: right;
+}
+
+/* ── Editor ── */
+.firelight-admin .fl-editor {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.firelight-admin .fl-editor-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  border-bottom: 1px solid var(--fl-line);
+  padding-bottom: 18px;
+}
+.firelight-admin .fl-editor-header h1 {
+  font-family: var(--fl-font-serif);
+  font-size: 26px;
+  font-weight: 400;
+  margin: 0;
+  flex: 1;
+}
+.firelight-admin .fl-back {
+  background: none;
+  border: 1px solid var(--fl-line-strong);
+  border-radius: 6px;
+  padding: 6px 12px;
+  font-family: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  color: var(--fl-text-dim);
+}
+.firelight-admin .fl-editor-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.firelight-admin .fl-saved-flag {
+  color: var(--fl-success);
+  font-size: 13px;
+}
+.firelight-admin .fl-error-flag {
+  color: var(--fl-danger);
+  font-size: 13px;
+  max-width: 360px;
+}
+.firelight-admin .fl-btn-save {
+  background: var(--fl-ink);
+  color: var(--fl-bg);
+  border: none;
+  border-radius: 6px;
+  padding: 10px 18px;
+  font-size: 13.5px;
+  font-weight: 500;
+  font-family: inherit;
+  cursor: pointer;
+}
+.firelight-admin .fl-btn-save:hover { background: var(--fl-accent-deep); }
+.firelight-admin .fl-btn-save:disabled { opacity: 0.5; cursor: default; }
+
+.firelight-admin .fl-editor-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+/* ── Fields ── */
+.firelight-admin .fl-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.firelight-admin .fl-field-label {
+  font-family: var(--fl-font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--fl-text-mute);
+}
+.firelight-admin .fl-field-help {
+  font-size: 12px;
+  color: var(--fl-text-mute);
+  font-style: italic;
+  margin-bottom: 4px;
+}
+.firelight-admin .fl-field input,
+.firelight-admin .fl-field textarea {
+  font-family: inherit;
+  font-size: 14.5px;
+  padding: 10px 14px;
+  border: 1px solid var(--fl-line-strong);
+  border-radius: 6px;
+  background: var(--fl-bg-card);
+  color: var(--fl-text);
+  line-height: 1.5;
+  resize: vertical;
+}
+.firelight-admin .fl-field input:focus,
+.firelight-admin .fl-field textarea:focus {
+  outline: none;
+  border-color: var(--fl-accent);
+}
+.firelight-admin .fl-field-group {
+  border: 1px solid var(--fl-line);
+  border-radius: 8px;
+  padding: 18px 20px 20px;
+  background: var(--fl-bg-card);
+}
+.firelight-admin .fl-field-group legend {
+  font-family: var(--fl-font-sans);
+  font-weight: 500;
+  font-size: 13.5px;
+  padding: 0 6px;
+  color: var(--fl-text);
+}
+.firelight-admin .fl-group-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.firelight-admin .fl-field-list {
+  border: 1px solid var(--fl-line);
+  border-radius: 8px;
+  padding: 18px 20px 20px;
+  background: var(--fl-bg-card);
+}
+.firelight-admin .fl-field-list legend {
+  font-family: var(--fl-font-sans);
+  font-weight: 500;
+  font-size: 13.5px;
+  padding: 0 6px;
+}
+.firelight-admin .fl-list-items {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.firelight-admin .fl-list-item {
+  border: 1px solid var(--fl-line);
+  border-radius: 6px;
+  background: var(--fl-bg);
+}
+.firelight-admin .fl-list-item-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 14px;
+  border-bottom: 1px solid var(--fl-line);
+  font-family: var(--fl-font-mono);
+  font-size: 11px;
+  color: var(--fl-text-mute);
+  letter-spacing: 0.12em;
+}
+.firelight-admin .fl-list-item-actions {
+  display: flex;
+  gap: 6px;
+}
+.firelight-admin .fl-list-item-actions button {
+  background: none;
+  border: 1px solid var(--fl-line-strong);
+  border-radius: 4px;
+  padding: 3px 8px;
+  font-size: 11px;
+  cursor: pointer;
+  color: var(--fl-text-dim);
+  font-family: inherit;
+}
+.firelight-admin .fl-list-item-actions button:hover { color: var(--fl-text); }
+.firelight-admin .fl-list-item-actions button:disabled { opacity: 0.3; cursor: default; }
+.firelight-admin .fl-list-item-actions .fl-danger:hover {
+  color: var(--fl-danger);
+  border-color: rgba(160, 32, 32, 0.3);
+}
+.firelight-admin .fl-list-item-body {
+  padding: 14px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.firelight-admin .fl-add-item {
+  background: none;
+  border: 1px dashed var(--fl-line-strong);
+  border-radius: 6px;
+  padding: 12px;
+  cursor: pointer;
+  color: var(--fl-text-dim);
+  font-family: inherit;
+  font-size: 13px;
+}
+.firelight-admin .fl-add-item:hover {
+  border-color: var(--fl-accent);
+  color: var(--fl-accent);
+}
+
+@media (max-width: 820px) {
+  .firelight-admin.fl-shell {
+    grid-template-columns: 1fr;
+  }
+  .firelight-admin .fl-nav {
+    border-right: none;
+    border-bottom: 1px solid var(--fl-line);
+  }
+  .firelight-admin .fl-main {
+    padding: 24px;
+  }
+}

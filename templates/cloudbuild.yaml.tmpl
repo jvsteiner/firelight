@@ -1,0 +1,42 @@
+# Firelight build-and-deploy pipeline.
+# Triggered by the publish() Cloud Function (and by gcloud builds submit for
+# testing). Source comes from gs://{{PROJECT_ID}}-firelight-source/site-source.tar.gz,
+# uploaded by `firelight deploy`. Content is read from Firestore at build time.
+
+steps:
+  - name: 'node:22'
+    id: 'build-and-deploy'
+    entrypoint: 'bash'
+    args:
+      - '-c'
+      - |
+        set -euo pipefail
+
+        # PUBLIC_* env vars are baked into the client bundle at build time.
+        # Not secrets — they ship in every visitor's HTML.
+        cat > .env <<'EOF'
+        PUBLIC_FIREBASE_API_KEY={{FIREBASE_API_KEY}}
+        PUBLIC_FIREBASE_AUTH_DOMAIN={{PROJECT_ID}}.firebaseapp.com
+        PUBLIC_FIREBASE_PROJECT_ID={{PROJECT_ID}}
+        PUBLIC_FIREBASE_APP_ID={{FIREBASE_APP_ID}}
+        EOF
+
+        echo "==> Installing site dependencies"
+        npm ci --no-audit --no-fund
+
+        echo "==> Building static site (reads Firestore via ADC)"
+        npm run build
+
+        echo "==> Deploying to Firebase Hosting"
+        npm install --no-save firebase-tools@13
+        ./node_modules/.bin/firebase deploy \
+          --only hosting \
+          --project {{PROJECT_ID}} \
+          --non-interactive \
+          --message "firelight publish at $(date -u +%FT%TZ)"
+
+options:
+  logging: CLOUD_LOGGING_ONLY
+  machineType: 'E2_HIGHCPU_8'
+
+timeout: '900s'
